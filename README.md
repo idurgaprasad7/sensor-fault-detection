@@ -1,10 +1,18 @@
-# Engine Sensor Fault Detection (heavy-duty truck telemetry)
+# Sensor Fault Detection with Model Residuals
+
+*Example application: engine sensors in heavy-duty truck telemetry.*
 
 Detects faulty engine sensors (coolant temperature, oil pressure, boost pressure) from 1 Hz telemetry by
 comparing each sensor with what the engine's operating point says it *should* read, plus plausibility rules,
 the same idea used in on-board diagnostics.
 
 ![Drift example](docs/drift_example.png)
+
+## Why I built this
+A truck's dashboard trusts its sensors completely, but sensors fail in quiet ways: a coolant sensor freezes at
+a normal-looking value, or an oil pressure sensor slowly drifts. I wanted to see how far you can get by asking
+a simple question every second: *given how hard the engine is working right now, does this reading make
+sense?* This project answers that question with an engine model, plausibility rules and measured results.
 
 ## How it works
 1. **Telemetry model (`src/telemetry.py`)**: simulates trucks over an hour-long duty cycle (idle, cruise,
