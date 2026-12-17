@@ -1,0 +1,24 @@
+{
+  "runs": 40,
+  "precision": 0.947,
+  "recall": 0.957,
+  "healthy_false_alarm_rate": 0.0,
+  "by_fault": {
+    "stuck": {
+      "detected": "12/12",
+      "median_delay_s": 15.0
+    },
+    "drift": {
+      "detected": "10/10",
+      "median_delay_s": 48.5
+    },
+    "spike": {
+      "detected": "9/9",
+      "median_delay_s": 0.0
+    },
+    "dropout": {
+      "detected": "9/9",
+      "median_delay_s": 0.0
+    }
+  }
+}
